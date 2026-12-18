@@ -41,5 +41,23 @@ variable "enable" {
 variable "dashboard_body" {
   type        = any
   default     = null
-  description = "Json file with Environment(optional) variables."
+  description = "CloudWatch dashboard body as a JSON string or Terraform object."
+}
+
+variable "dashboard_name" {
+  type        = string
+  default     = null
+  description = "Optional explicit CloudWatch dashboard name. Defaults to the generated label ID."
+}
+
+variable "region" {
+  type        = string
+  default     = null
+  description = "Optional AWS Region for this dashboard. Defaults to the provider Region."
+}
+
+variable "dashboard_variables" {
+  type        = any
+  default     = null
+  description = "Optional CloudWatch dashboard variables array. See AWS dashboard variable syntax."
 }
